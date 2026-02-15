@@ -1,0 +1,1130 @@
+{
+  "name": "agendamento_clinica",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Formulário de cadastro",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nome completo",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "CPF",
+              "placeholder": "Digite seu CPF ou RG",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Data de Nascimento",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Sexo",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Masculino"
+                  },
+                  {
+                    "option": "Feminino"
+                  },
+                  {
+                    "option": "Prefiro não informar"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Telefone",
+              "placeholder": "(DDD) 9XXXX-XXXX"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "data_consulta",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "horario_consulta",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "7:00"
+                  },
+                  {
+                    "option": "8:00"
+                  },
+                  {
+                    "option": "9:00"
+                  },
+                  {
+                    "option": "10:00"
+                  },
+                  {
+                    "option": "11:00"
+                  },
+                  {
+                    "option": "13:00"
+                  },
+                  {
+                    "option": "15:00"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -1008,
+        -256
+      ],
+      "id": "44877a81-7941-4419-ba65-d134910f23db",
+      "name": "On form submission",
+      "webhookId": "db7d5c6d-2c1a-47bf-9998-7b91e5f97904"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a8f0e873-69bf-473b-a9f3-9cdd326221b7",
+              "name": "nome",
+              "value": "={{ $json['Nome completo'] }}",
+              "type": "string"
+            },
+            {
+              "id": "ca317459-b176-45d2-ba2d-34dd0ce71776",
+              "name": "cpf",
+              "value": "={{ $json.CPF }}",
+              "type": "string"
+            },
+            {
+              "id": "4c837396-6a52-44b5-b621-0f56cc915185",
+              "name": "data_nasc",
+              "value": "={{ $json['Data de Nascimento'] }}",
+              "type": "string"
+            },
+            {
+              "id": "eda07375-00ca-419b-9329-90c4368efdff",
+              "name": "sexo",
+              "value": "={{ $json.Sexo }}",
+              "type": "string"
+            },
+            {
+              "id": "c8dd8d6f-2ce6-450a-9909-8948831ddac3",
+              "name": "tel",
+              "value": "={{ $json.Telefone }}",
+              "type": "string"
+            },
+            {
+              "id": "444300e9-cdaa-4456-88d9-6313c2ad5ce4",
+              "name": "email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "f0db5081-30de-4897-8796-4178f841a495",
+              "name": "horario_solicitacao",
+              "value": "={{ new Date($json.submittedAt).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) }}",
+              "type": "string"
+            },
+            {
+              "id": "d0ffcb20-337f-47d9-90d2-c5d7bf2fe824",
+              "name": "data_consulta",
+              "value": "={{ $json.data_consulta }}",
+              "type": "string"
+            },
+            {
+              "id": "41183071-623d-4843-8cbb-c6e58e61eedf",
+              "name": "horario_consulta",
+              "value": "={{ $json.horario_consulta }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -784,
+        -256
+      ],
+      "id": "2b0dd547-f981-426c-8964-63ea99c78009",
+      "name": "validacao_dados"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "968c4923-af15-4a2b-a0d8-44a914d1c310",
+              "leftValue": "={{ ($json.nome || '').trim().length }}",
+              "rightValue": 2,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "2d92750d-1665-4d02-ab45-9a0bbcf2e7ad",
+              "leftValue": "={{ ($json.tel || '').toString().replace(/\\D/g,'').length }}",
+              "rightValue": 9,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "dd106968-a171-4b54-98bc-e7b5ed09f8bd",
+              "leftValue": "={{ ($json.tel || '').toString().replace(/\\D/g,'').length }}",
+              "rightValue": 12,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            },
+            {
+              "id": "dd02969b-e579-4f24-b303-c4f5cf27d341",
+              "leftValue": "={{ ($json.email || '').includes('@') }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "490ddda5-bca6-41fc-98c0-c7d5172608da",
+              "leftValue": "={{ ($json.cpf || '').length }}",
+              "rightValue": 11,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -560,
+        -256
+      ],
+      "id": "143674a1-de39-43cf-adb1-ffe1f0c49ad2",
+      "name": "verificação_dados"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a08e2169-d740-49d4-b6d6-d6dd8fe6563b",
+              "name": "request_id",
+              "value": "={{ 'REQ-' + Date.now() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -336,
+        -256
+      ],
+      "id": "b9ca4a2e-f7dc-4e3b-b781-ac3c306be868",
+      "name": "gerar_ID"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nome": "={{ $json.nome }}",
+            "id": "={{ $json.request_id }}",
+            "cpf": "={{ $json.cpf }}",
+            "data_nasc": "={{ $json.data_nasc }}",
+            "sexo": "={{ $json.sexo }}",
+            "tel": "={{ $json.tel }}",
+            "email": "={{ $json.email }}",
+            "status": "Pendente",
+            "data_consulta": "={{ $json.data_consulta }}",
+            "horario_consulta": "={{ $json.horario_consulta }}",
+            "created_at": "={{ $json.horario_solicitacao }}",
+            "updated_at": "={{ $now.setZone('America/Sao_Paulo').format('dd/MM/yyyy, HH:mm:ss') }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cpf",
+              "displayName": "cpf",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_nasc",
+              "displayName": "data_nasc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sexo",
+              "displayName": "sexo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_consulta",
+              "displayName": "data_consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "horario_consulta",
+              "displayName": "horario_consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -112,
+        -256
+      ],
+      "id": "45f30d65-1598-4878-9ce9-03fd125934b9",
+      "name": "status_pendente",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rBiRS88xGB6g4L5B",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "4e8b8f1d4a4d1ec56f3b9ba8e7336c75426c443de13d94832d46664ed9050a44@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "agenda_clinica"
+        },
+        "timeMin": "={{ $json.start_iso }}",
+        "timeMax": "={{ $json.end_iso }}",
+        "options": {
+          "outputFormat": "availability",
+          "timezone": {
+            "__rl": true,
+            "value": "America/Sao_Paulo",
+            "mode": "list",
+            "cachedResultName": "America/Sao_Paulo"
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        -256
+      ],
+      "id": "c8fd8b82-a860-452c-9c2e-38e433f5e085",
+      "name": "verificar_disponibilidade",
+      "notesInFlow": false,
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "6xIPnzxxw0vTgVCV",
+          "name": "Google Calendar account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b4a29afd-c4c2-4865-a279-511ccd526998",
+              "leftValue": "={{ $json.available }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        560,
+        -256
+      ],
+      "id": "8dc04e3b-09f7-4984-922f-9c75cb77b77e",
+      "name": "tem_horario_livre?"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "4e8b8f1d4a4d1ec56f3b9ba8e7336c75426c443de13d94832d46664ed9050a44@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "agenda_clinica"
+        },
+        "start": "={{ $('formatando_horario').item.json.start_iso }}",
+        "end": "={{ $('formatando_horario').item.json.end_iso }}",
+        "additionalFields": {
+          "description": "=ID: {{ $('status_pendente').item.json.id }}\nPaciente: {{ $('status_pendente').item.json.nome }}\nCPF: {{ $('status_pendente').item.json.cpf }}\nTelefone: {{ $('status_pendente').item.json.tel }}\nEmail: {{ $('status_pendente').item.json.email }}\nStatus inicial: {{ $('status_pendente').item.json.status }}\n",
+          "summary": "=Consulta"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        1008,
+        -352
+      ],
+      "id": "a7392e95-f364-4101-9f4c-bab4b184c1c1",
+      "name": "criando_agendamento",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "gmJB3s1CVhnYA6wn",
+          "name": "Google Calendar account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA",
+          "mode": "list",
+          "cachedResultName": "agendamento_clinica",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('status_pendente').item.json.id }}",
+            "updated_at": "={{ $('status_pendente').item.json.updated_at }}",
+            "status": "Agendado",
+            "event_id": "={{ $json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cpf",
+              "displayName": "cpf",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_nasc",
+              "displayName": "data_nasc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sexo",
+              "displayName": "sexo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_consulta",
+              "displayName": "data_consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "horario_consulta",
+              "displayName": "horario_consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1232,
+        -352
+      ],
+      "id": "ec37b39f-e5d0-41ad-b838-040dddf80aa3",
+      "name": "status_Agendado",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "E8wnFqaVgXWk7oAa",
+          "name": "Google Sheets account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "jeancursosenac@gmail.com",
+        "subject": "=[NOVO AGENDAMENTO] {{ $('status_pendente').item.json.nome }} - {{ $('status_pendente').item.json.data_consulta }} às {{ $('status_pendente').item.json.horario_consulta }}",
+        "message": "=<h2>📅 Novo Agendamento Confirmado</h2>\n\n<p><strong>Paciente:</strong> {{ $('status_pendente').item.json.nome }}</p>\n<p><strong>CPF:</strong> {{ $('status_pendente').item.json.cpf }}</p>\n<p><strong>Telefone:</strong> {{ $('status_pendente').item.json.tel }}</p>\n<p><strong>Email:</strong> {{ $('status_pendente').item.json.email }}</p>\n\n<hr>\n\n<p><strong>Data:</strong> {{ $('status_pendente').item.json.data_consulta }}</p>\n<p><strong>Horário:</strong> {{ $('status_pendente').item.json.horario_consulta }}</p>\n<p><strong>Status:</strong> Agendado</p>\n<p><strong>ID:</strong> {{ $('status_pendente').item.json.id }}</p>\n\n<hr>\n\n<p>Evento já criado no Google Agenda.</p>\n\n<p>— Sistema de Agendamento</p>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1456,
+        -352
+      ],
+      "id": "d5201eec-cd08-40b9-9501-108a12401216",
+      "name": "Send a message",
+      "webhookId": "abf47eae-cb3f-4be2-be2f-4f2264d426f6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "FkdQV6P7GJxpW1il",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ca0d05d9-eb8e-4a0f-942b-22043c1432eb",
+              "name": "horario_norm",
+              "value": "={{\n  (() => {\n    const raw = String($json.horario_consulta ?? '').trim();\n\n    // Se vier \"7.8.9,10\" ou \"7,8,9,10\", pega o primeiro número encontrado\n    const first = (raw.match(/\\d{1,2}(:\\d{2})?/g) || [])[0];\n    if (!first) return null;\n\n    // Se já vier \"13:00\", mantém\n    if (first.includes(':')) {\n      const [h, m] = first.split(':');\n      return h.padStart(2,'0') + ':' + (m ?? '00').padStart(2,'0');\n    }\n\n    // Se vier só \"7\", vira \"07:00\"\n    return first.padStart(2,'0') + ':00';\n  })()\n}}",
+              "type": "string"
+            },
+            {
+              "id": "34c13f2e-732e-4253-a290-01287945aaf2",
+              "name": "start_iso",
+              "value": "={{\n  (() => {\n    const dt = DateTime.fromFormat(\n      $json.data_consulta + \" \" + $json.horario_norm,\n      \"yyyy-MM-dd HH:mm\",\n      { zone: \"America/Sao_Paulo\", setZone: true }\n    );\n\n    return dt.isValid\n      ? dt.toISO({ suppressMilliseconds: true })\n      : \"INVALID_START: \" + dt.invalidReason + \" | \" + dt.invalidExplanation;\n  })()\n}}\n",
+              "type": "string"
+            },
+            {
+              "id": "73210a7c-f79a-4c69-ac57-f5a5b19a372c",
+              "name": "end_iso",
+              "value": "={{\n  (() => {\n    const dt = DateTime.fromFormat(\n      $json.data_consulta + \" \" + $json.horario_norm,\n      \"yyyy-MM-dd HH:mm\",\n      { zone: \"America/Sao_Paulo\", setZone: true }\n    ).plus({ hours: 1 });\n\n    return dt.isValid\n      ? dt.toISO({ suppressMilliseconds: true })\n      : \"INVALID_END: \" + dt.invalidReason + \" | \" + dt.invalidExplanation;\n  })()\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        784,
+        -352
+      ],
+      "id": "3ed1d1b8-fb03-43e8-91af-649c4f971e04",
+      "name": "formatando-google-agenda"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Run Once for Each Item\n\nfunction pad2(n) {\n  return String(n).padStart(2, '0');\n}\n\nconst raw = String($json.horario_consulta ?? '').trim();\n\n// pega o primeiro horário encontrado (ex: \"7.8.9,10\" -> \"7\")\nconst first = (raw.match(/\\d{1,2}(:\\d{2})?/g) || [])[0];\n\nif (!first || !$json.data_consulta) {\n  return {\n    ...$json,\n    start_iso: null,\n    end_iso: null,\n    datetime_error: 'data_consulta ou horario_consulta vazio/invalid'\n  };\n}\n\n// normaliza para HH:mm\nlet horario_norm;\nif (first.includes(':')) {\n  const [h, m] = first.split(':');\n  horario_norm = `${pad2(h)}:${pad2(m ?? '00')}`;\n} else {\n  horario_norm = `${pad2(first)}:00`;\n}\n\n// monta ISO com offset fixo -03:00 (Brasil / São Paulo)\nconst date = String($json.data_consulta).trim(); // esperado: YYYY-MM-DD\nconst start_iso = `${date}T${horario_norm}:00-03:00`;\n\n// end_iso: +1 hora (simples)\nconst h = parseInt(horario_norm.slice(0, 2), 10);\nconst m = parseInt(horario_norm.slice(3, 5), 10);\nconst endHour = (h + 1) % 24; // se virar meia-noite, ajusta hora (não mexe na data)\nconst end_iso = `${date}T${pad2(endHour)}:${pad2(m)}:00-03:00`;\n\nreturn {\n  ...$json,\n  horario_norm,\n  start_iso,\n  end_iso,\n  datetime_error: null\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        -256
+      ],
+      "id": "1f80567a-e950-4d0e-95d7-c428fe749f70",
+      "name": "formatando_horario"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA",
+          "mode": "list",
+          "cachedResultName": "agendamento_clinica",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "Pendente - reagendar",
+            "updated_at": "={{ $now.format('dd/MM/yyyy, HH:mm:ss') }}",
+            "id": "={{ $('status_pendente').item.json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cpf",
+              "displayName": "cpf",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_nasc",
+              "displayName": "data_nasc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sexo",
+              "displayName": "sexo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_consulta",
+              "displayName": "data_consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "horario_consulta",
+              "displayName": "horario_consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        -160
+      ],
+      "id": "b4eabe58-b9dc-49a7-a68c-75364ebe521a",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "E8wnFqaVgXWk7oAa",
+          "name": "Google Sheets account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "jeancursosenac@gmail.com",
+        "subject": "=[REAGENDAR] Horário indisponível — {{ $('status_pendente').item.json.nome }}",
+        "message": "=<h2>📅 Reagendamento necessário</h2>\n\n<p>O agendamento automático identificou que o horário solicitado já está ocupado.</p>\n\n<p><strong>Dados do paciente:</strong></p>\n\n<ul>\n  <li><strong>Nome:</strong> {{ $('status_pendente').item.json.nome }}</li>\n  <li><strong>Telefone:</strong> {{ $('status_pendente').item.json.tel }} </li>\n  <li><strong>Email:</strong> {{ $('status_pendente').item.json.email }} </li>\n  <li><strong>ID do pedido:</strong> {{ $json.id }}</li>\n</ul>\n\n<p>Entre em contato com o paciente, combine uma nova data e horário e depois registre no formulário abaixo:</p>\n\n<br>\n\n<a href=\"https://docs.google.com/forms/d/e/1FAIpQLSeSA-UghqZaUH5cWYG7iFnZJMo35g5yHuPGQTKfRbN0AXKubw/viewform?usp=pp_url&entry.707285844={{ $json.id }}\"\n   style=\"\n      display:inline-block;\n      padding:14px 24px;\n      background:#1a73e8;\n      color:#ffffff;\n      text-decoration:none;\n      border-radius:6px;\n      font-weight:bold;\n      font-size:15px;\n   \">\n👉 Abrir formulário de reagendamento\n</a>\n\n<br><br>\n\n<p>Após o envio do formulário, o sistema irá:</p>\n\n<ul>\n  <li>Criar o evento no Google Calendar</li>\n  <li>Atualizar o status para <strong>Agendado</strong></li>\n  <li>Enviar confirmação ao paciente</li>\n</ul>\n\n<hr>\n\n<p style=\"font-size:12px;color:#666;\">\nMensagem automática — não responder este e-mail.\n</p>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        -160
+      ],
+      "id": "b3bb7c6c-4bb1-4fdf-8a39-4f2a824bd462",
+      "name": "Send a message1",
+      "webhookId": "c913100a-4ad7-4456-8b2f-3e5bc66de71b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1PSdkKfOMDJIFR3k",
+          "name": "Gmail account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "validacao_dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validacao_dados": {
+      "main": [
+        [
+          {
+            "node": "verificação_dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "verificação_dados": {
+      "main": [
+        [
+          {
+            "node": "gerar_ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "gerar_ID": {
+      "main": [
+        [
+          {
+            "node": "status_pendente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "status_pendente": {
+      "main": [
+        [
+          {
+            "node": "formatando_horario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "verificar_disponibilidade": {
+      "main": [
+        [
+          {
+            "node": "tem_horario_livre?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tem_horario_livre?": {
+      "main": [
+        [
+          {
+            "node": "formatando-google-agenda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "criando_agendamento": {
+      "main": [
+        [
+          {
+            "node": "status_Agendado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "status_Agendado": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "formatando-google-agenda": {
+      "main": [
+        [
+          {
+            "node": "criando_agendamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "formatando_horario": {
+      "main": [
+        [
+          {
+            "node": "verificar_disponibilidade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "c78074b6-fadb-46fd-a0bd-16f898c0cc95",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7ade39b87eeb916c47bbd6c58f3c831998b3f5aefc722ca919b9ac0244df67a1"
+  },
+  "id": "yZYbOVm8dd-HGPqefUu-t",
+  "tags": []
+}

@@ -1,0 +1,494 @@
+{
+  "name": "cancelamento_recepcao",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA",
+          "mode": "list",
+          "cachedResultName": "agendamento_clinica",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 497360582,
+          "mode": "list",
+          "cachedResultName": "cancelamento",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit#gid=497360582"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1392,
+        -96
+      ],
+      "id": "cab5eb89-89ac-4c61-9f74-2a2393ddf74a",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "ji2YWKCKq1q2Aqy1",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "20199876-f7ca-40ac-946a-0afdd7e69a30",
+              "name": "nome",
+              "value": "={{ $json.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "e58a0016-a1ac-49c2-847a-6bf93dc99127",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "a17ca82c-3621-43ad-9c6a-2d5c96957348",
+              "name": "tel",
+              "value": "={{ $json.tel }}",
+              "type": "number"
+            },
+            {
+              "id": "184e65c1-9f93-4ab0-8e9a-47e1f61bb77e",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "228c6371-ee2a-4140-b7e8-28633d5355b2",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "bb83171c-20ef-4659-bd6b-fa10398140ec",
+              "name": "calendar_id",
+              "value": "={{ $json.event_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -944,
+        -96
+      ],
+      "id": "128d3e1f-1c3f-4dc6-82b9-a9e999120a0a",
+      "name": "coletando_dados"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA",
+          "mode": "list",
+          "cachedResultName": "agendamento_clinica",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "agendamento_n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id",
+              "lookupValue": "={{ $json['ID / Protocolo (ex: REQ-1770...)  '] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1168,
+        -96
+      ],
+      "id": "560b1819-48f8-42f2-bc7d-d13ba112caf3",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "E8wnFqaVgXWk7oAa",
+          "name": "Google Sheets account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA",
+          "mode": "list",
+          "cachedResultName": "agendamento_clinica",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "agendamento_n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L5UgBZG--aqCRdXDbimrWYoMNPF32qkHyy8y2Z7uwQA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Get row(s) in sheet').item.json.id }}",
+            "status": "Cancelado",
+            "row_number": 0,
+            "data_consulta": "-------------------",
+            "horario_consulta": "-------------------",
+            "updated_at": "={{ $now.setZone('America/Sao_Paulo').format('dd/MM/yyyy, HH:mm:ss') }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "cpf",
+              "displayName": "cpf",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "data_nasc",
+              "displayName": "data_nasc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "sexo",
+              "displayName": "sexo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "tel",
+              "displayName": "tel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_consulta",
+              "displayName": "data_consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "horario_consulta",
+              "displayName": "horario_consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -496,
+        -96
+      ],
+      "id": "7c1eb43e-ea43-4a89-8635-0da6e5a21d2a",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "E8wnFqaVgXWk7oAa",
+          "name": "Google Sheets account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "value": "4e8b8f1d4a4d1ec56f3b9ba8e7336c75426c443de13d94832d46664ed9050a44@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "agenda_clinica"
+        },
+        "eventId": "={{ $json.calendar_id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        -720,
+        -96
+      ],
+      "id": "76c984bf-52cf-4742-9cb8-db2be2b9070b",
+      "name": "Delete an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "gmJB3s1CVhnYA6wn",
+          "name": "Google Calendar account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('coletando_dados').item.json.email }}",
+        "subject": "=❌ Cancelamento confirmado — ({{ $('coletando_dados').item.json.id || $('coletando_dados').item.json.ID || $json.id }})",
+        "message": "=<div style=\"font-family:Arial,sans-serif;line-height:1.5;\">   <h2 style=\"margin:0 0 12px 0;\">❌ Cancelamento confirmado</h2>    <p>Olá <strong>{{ $('coletando_dados').item.json.nome || 'Cliente' }}</strong>,</p>    <p>Seu agendamento foi <strong>cancelado</strong> com sucesso. Seguem os detalhes:</p>    <table style=\"border-collapse:collapse;\">     <tr>       <td style=\"padding:6px 10px;border:1px solid #ddd;\"><strong>Protocolo</strong></td>       <td style=\"padding:6px 10px;border:1px solid #ddd;\">         {{ $('coletando_dados').item.json.id || $('coletando_dados').item.json.ID || $json.id }}       </td>     </tr>      <tr>       <td style=\"padding:6px 10px;border:1px solid #ddd;\"><strong>Motivo</strong></td>       <td style=\"padding:6px 10px;border:1px solid #ddd;\">         {{ $json[\"Motivo do cancelamento\"] || $json[\"motivo do cancelamento\"] || $json.motivo || 'Não informado' }}       </td>     </tr>   </table>    <p style=\"margin-top:14px;\">     Se quiser reagendar, é só entrar em contato com a recepção.   </p>    <p style=\"margin-top:14px;\">     Atenciosamente,<br/>     <strong>Clínica</strong>   </p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -48,
+        -112
+      ],
+      "id": "0c1bec2d-119b-43fc-9e6d-1f01fa23a878",
+      "name": "enviar_email_cancelamento",
+      "webhookId": "b731dff4-e959-451b-a635-afad4fa047a4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1PSdkKfOMDJIFR3k",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "882d90af-8e87-4719-af01-db45a3c4923b",
+              "leftValue": "={{ $('Google Sheets Trigger').item.json['Enviar e-mail ao cliente?  (opcional)'] }}",
+              "rightValue": "sim",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -272,
+        -96
+      ],
+      "id": "68edf164-bad1-4672-ba28-501196e12c85",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "coletando_dados": {
+      "main": [
+        [
+          {
+            "node": "Delete an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "coletando_dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete an event": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "enviar_email_cancelamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "4ff98011-bd59-460f-ae0e-5952d605ab72",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7ade39b87eeb916c47bbd6c58f3c831998b3f5aefc722ca919b9ac0244df67a1"
+  },
+  "id": "65OrqxQAZ5bywYwdpfOcA",
+  "tags": []
+}
