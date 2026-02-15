@@ -1,181 +1,126 @@
-Workflow 1 — Agendamento Automático
-
-Responsável por receber solicitações de agendamento feitas pelo cliente e tentar criar o evento automaticamente.
-
-Objetivo
-
-Receber dados do paciente
-
-Verificar se é possível agendar automaticamente
-
-Criar evento no Google Calendar
-
-Registrar informações na planilha
-
-Enviar confirmação por e-mail
-
-Fluxo
-
-Entrada via Form Trigger / Webhook
-
-Validação dos campos obrigatórios
-
-Geração de ID (protocolo)
-
-Normalização de data e hora (ISO + fuso Brasil)
-
-Criação do evento no Google Calendar
-
-Atualização da planilha principal com:
-
-status = Agendado
-
-start_iso / end_iso
-
-event_id (ID do Google Calendar)
-
-Envio de e-mail de confirmação ao cliente
-
-Resultado
-
-O cliente recebe confirmação e o evento aparece automaticamente na agenda da clínica.
-
-📌 Workflow 2 — Reagendamento / Atendimento da Recepção
-
-Usado quando:
-
-O horário automático não estava disponível
-
-A recepção entra em contato com o cliente
-
-A recepção define novo horário manualmente
-
-Objetivo
-
-Receber decisão da recepção (agendar ou cancelar)
-
-Criar ou atualizar evento
-
-Atualizar status na planilha
-
-Enviar e-mail ao cliente
-
-Fluxo
-
-Recepção preenche Google Form interno
-
-Trigger detecta nova linha
-
-IF decide:
-
-Agendar → cria ou atualiza evento
-
-Cancelar → segue para fluxo de cancelamento
-
-Atualiza planilha:
-
-status = Agendado ou Cancelado
-
-Envia e-mail correspondente
-
-📌 Workflow 3 — Cancelamento Pós-Agendamento
-
-Usado quando:
-
-O cliente já tinha consulta confirmada
-
-Cliente liga para recepção pedindo cancelamento
-
-Objetivo
-
-Cancelar evento existente no Google Calendar
-
-Atualizar status na planilha
-
-Notificar cliente por e-mail
-
-Fluxo
-
-Recepção preenche Form de Cancelamento
-
-Trigger detecta nova linha
-
-Busca agendamento pelo ID
-
-Obtém event_id salvo
-
-Google Calendar → Delete Event
-
-Atualiza planilha:
-
-status = Cancelado
-
-canceled_at
-
-Envia e-mail de confirmação de cancelamento
-
-🗂 Estrutura de Dados (Planilha Principal)
-
-Campos principais:
-
-id (protocolo)
-
-nome
-
-email
-
-telefone
-
-start_iso
-
-end_iso
-
-status
-
-event_id
-
-created_at
-
-updated_at
-
-canceled_at
-
-🧠 Diferenciais do Projeto
-
-Arquitetura baseada em eventos
-
-Controle por protocolo único
-
-Cancelamento seguro usando event_id
-
-Timezone Brasil padronizado
-
-Fácil expansão para WhatsApp, Telegram ou Chatbot
-
-Separação clara entre automação e decisões humanas
-
-🚀 Tecnologias Utilizadas
-
-n8n (Self-hosted)
-
-Google Forms
-
-Google Sheets
-
-Google Calendar
-
-Gmail
-
-JavaScript / Luxon (para datas)
-
-📈 Possíveis Evoluções
-
-Integração com WhatsApp Cloud API
-
-Lembretes automáticos antes da consulta
-
-Confirmação automática por botão
-
-Dashboard com métricas
-
-Integração com CRM ou prontuário eletrônico
+# Clinic Scheduling Automation System (n8n)
+
+Automation system composed of three workflows responsible for scheduling, rescheduling, and canceling clinic appointments.
+
+---
+
+## 🔹 Workflow 1 — Automatic Scheduling
+
+Responsible for receiving appointment requests from patients and attempting to create the event automatically.
+
+### 🎯 Objective
+- Receive patient data  
+- Check if automatic scheduling is possible  
+- Create event in Google Calendar  
+- Register information in spreadsheet  
+- Send confirmation email  
+
+### 🔁 Flow
+- Input via Form Trigger / Webhook  
+- Required fields validation  
+- Protocol ID generation  
+- Date and time normalization (ISO + Brazil timezone)  
+- Create event in Google Calendar  
+- Update main spreadsheet with:
+  - status = Scheduled  
+  - start_iso / end_iso  
+  - event_id (Google Calendar ID)  
+- Send confirmation email to patient  
+
+### ✅ Result
+The patient receives confirmation and the event appears automatically in the clinic’s calendar.
+
+---
+
+## 🔹 Workflow 2 — Rescheduling / Front Desk Handling
+
+Used when:
+- Automatic slot is not available  
+- Front desk contacts the patient  
+- Front desk manually defines a new time  
+
+### 🎯 Objective
+- Receive front desk decision (schedule or cancel)  
+- Create or update event  
+- Update spreadsheet status  
+- Send email to patient  
+
+### 🔁 Flow
+- Front desk fills internal Google Form  
+- Trigger detects new row  
+- IF condition:
+  - Schedule → create or update event  
+  - Cancel → redirect to cancellation flow  
+- Update spreadsheet:
+  - status = Scheduled or Canceled  
+- Send corresponding email  
+
+---
+
+## 🔹 Workflow 3 — Post-Scheduling Cancellation
+
+Used when:
+- Appointment is already confirmed  
+- Patient contacts front desk requesting cancellation  
+
+### 🎯 Objective
+- Cancel existing Google Calendar event  
+- Update spreadsheet status  
+- Notify patient by email  
+
+### 🔁 Flow
+- Front desk fills Cancellation Form  
+- Trigger detects new row  
+- Search appointment by protocol ID  
+- Retrieve saved event_id  
+- Google Calendar → Delete Event  
+- Update spreadsheet:
+  - status = Canceled  
+  - canceled_at  
+- Send cancellation confirmation email  
+
+---
+
+## 🗂 Data Structure (Main Spreadsheet)
+
+Main fields:
+- id (protocol)  
+- name  
+- email  
+- phone  
+- start_iso  
+- end_iso  
+- status  
+- event_id  
+- created_at  
+- updated_at  
+- canceled_at  
+
+---
+
+## 🧠 Project Highlights
+- Event-driven architecture  
+- Unique protocol-based control  
+- Safe cancellation using event_id  
+- Brazil timezone standardization  
+- Easy expansion to WhatsApp, Telegram, or Chatbots  
+- Clear separation between automation and human decisions  
+
+---
+
+## 🚀 Technologies Used
+- n8n (Self-hosted)  
+- Google Forms  
+- Google Sheets  
+- Google Calendar  
+- Gmail  
+- JavaScript / Luxon (date handling)  
+
+---
+
+## 📈 Possible Improvements
+- WhatsApp Cloud API integration  
+- Automatic reminders before appointments  
+- One-click confirmation buttons  
+- Metrics dashboard  
+- CRM or electronic medical record integration  
